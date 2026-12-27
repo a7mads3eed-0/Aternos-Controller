@@ -46,6 +46,7 @@ public final class AternosServerPinger {
         }
         if (host.isBlank() || port < 1 || port > 65535) return Status.offline();
 
+        long started = System.nanoTime();
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(host, port), 3500);
             socket.setSoTimeout(3500);
@@ -77,17 +78,19 @@ public final class AternosServerPinger {
             int online = numberAfter(json, "\\\"online\\\"\\s*:\\s*(\\d+)", -1);
             int max = numberAfter(json, "\\\"max\\\"\\s*:\\s*(\\d+)", -1);
             String version = stringAfter(json, "\\\"name\\\"\\s*:\\s*\\\"([^\\\"]*)\\\"");
-            long start = System.nanoTime();
-            java.io.ByteArrayOutputStream pingBytes = new java.io.ByteArrayOutputStream();
-            DataOutputStream pingPacket = new DataOutputStream(pingBytes);
-            writeVarInt(pingPacket, 1);
-            pingPacket.writeLong(System.currentTimeMillis());
-            writePacket(out, pingBytes.toByteArray());
-            readVarInt(in);
-            int responseId = readVarInt(in);
-            if (responseId != 1) return new Status("Online", true, online, max, version, -1);
-            in.readLong();
-            long latency = (System.nanoTime() - start) / 1_000_000L;
+            try {
+                java.io.ByteArrayOutputStream pingBytes = new java.io.ByteArrayOutputStream();
+                DataOutputStream pingPacket = new DataOutputStream(pingBytes);
+                writeVarInt(pingPacket, 1);
+                pingPacket.writeLong(System.currentTimeMillis());
+                writePacket(out, pingBytes.toByteArray());
+                readVarInt(in);
+                int responseId = readVarInt(in);
+                if (responseId == 1) in.readLong();
+            } catch (IOException ignored) {
+                // A valid status response is enough to report the server as online.
+            }
+            long latency = (System.nanoTime() - started) / 1_000_000L;
             return new Status("Online", true, online, max, version, latency);
         } catch (Exception ignored) {
             return Status.offline();
