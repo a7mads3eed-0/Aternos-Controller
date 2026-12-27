@@ -28,6 +28,6 @@ public final class AternosControllerClient implements ClientModInitializer {
                 if (client.currentScreen == null) client.setScreen(new AternosControllerScreen());
             }
         });
-        LOGGER.info("Aternos Controller v0.2.0 loaded. Press O to open.");
+        LOGGER.info("Aternos Controller v0.3.0 loaded. Press O to open.");
     }
 }
