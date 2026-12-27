@@ -24,3 +24,5 @@ Requires Java 25, Gradle 9.7.1, and Fabric Loom. GitHub Actions uploads the buil
 
 ## Build troubleshooting
 GitHub Actions saves the Gradle console output as the `Aternos-Controller-Build-Logs` artifact, including when compilation fails.
+
+Build workflow revision: diagnostic logging enabled for the v0.3.0 pipeline.
