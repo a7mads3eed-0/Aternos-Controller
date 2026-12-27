@@ -20,3 +20,7 @@ This is a client-side server-list and status helper. Aternos start/stop actions 
 
 ## Build
 Requires Java 25, Gradle 9.7.1, and Fabric Loom. GitHub Actions uploads the built JAR as an artifact.
+
+
+## Build troubleshooting
+GitHub Actions saves the Gradle console output as the `Aternos-Controller-Build-Logs` artifact, including when compilation fails.
