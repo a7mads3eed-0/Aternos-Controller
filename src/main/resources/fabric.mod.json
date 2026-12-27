@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "aternos_controller",
+  "version": "${version}",
+  "name": "Aternos Controller",
+  "description": "A client-side helper for keeping and checking manually added Minecraft server addresses.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.aternoscontroller.AternosControllerClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
