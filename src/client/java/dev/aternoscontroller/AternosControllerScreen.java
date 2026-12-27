@@ -1,6 +1,7 @@
 package dev.aternoscontroller;
 
-import net.minecraft.Util;
+import java.awt.Desktop;
+import java.net.URI;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -40,7 +41,19 @@ public final class AternosControllerScreen extends Screen {
         }).bounds(center - 145, 91, 140, 20).build());
 
         addRenderableWidget(Button.builder(Component.literal("Open Aternos"),
-                button -> Util.getPlatform().openUri("https://aternos.org/servers/"))
+                button -> {
+                    try {
+                        if (Desktop.isDesktopSupported()) {
+                            Desktop.getDesktop().browse(URI.create("https://aternos.org/servers/"));
+                        } else {
+                            notice = "Open https://aternos.org/servers/ in your browser.";
+                            noticeUntil = System.currentTimeMillis() + 4000;
+                        }
+                    } catch (Exception exception) {
+                        notice = "Could not open browser. Visit aternos.org/servers/";
+                        noticeUntil = System.currentTimeMillis() + 4000;
+                    }
+                })
                 .bounds(center + 5, 91, 140, 20).build());
 
         List<String> servers = AternosServerStore.all();
