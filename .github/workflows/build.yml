@@ -21,8 +21,18 @@ jobs:
         with:
           gradle-version: "9.7.1"
       - name: Build mod
-        run: gradle --no-daemon build
+        run: |
+          set -o pipefail
+          gradle --no-daemon build --stacktrace --console=plain 2>&1 | tee build.log
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Aternos-Controller-Build-Logs
+          path: build.log
+          if-no-files-found: warn
       - name: Upload JAR
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Aternos-Controller-v0.3.0
