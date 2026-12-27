@@ -40,6 +40,7 @@ public final class AternosControllerScreen extends Screen {
         List<String> servers = AternosServerStore.all();
         int y = 128;
         for (String address : servers) {
+            if (y > height - 130) break;
             final String current = address;
             addDrawableChild(ButtonWidget.builder(Text.literal("Ping"),
                     button -> { AternosServerPinger.refresh(current); notice = "Checking " + current; noticeUntil = System.currentTimeMillis() + 2500; })
@@ -52,7 +53,6 @@ public final class AternosControllerScreen extends Screen {
                 clearAndInit();
             }).dimensions(center - 41, y, 65, 20).build());
             y += 46;
-            if (y > height - 60) break;
         }
         addDrawableChild(ButtonWidget.builder(Text.literal("Check all"), button -> {
             for (String address : AternosServerStore.all()) AternosServerPinger.refresh(address);
