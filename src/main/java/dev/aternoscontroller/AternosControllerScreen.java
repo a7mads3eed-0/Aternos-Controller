@@ -51,7 +51,7 @@ public final class AternosControllerScreen extends Screen {
                 AternosServerStore.remove(current);
                 clearAndInit();
             }).dimensions(center - 41, y, 65, 20).build());
-            y += 25;
+            y += 46;
             if (y > height - 60) break;
         }
         addDrawableChild(ButtonWidget.builder(Text.literal("Check all"), button -> {
@@ -75,10 +75,10 @@ public final class AternosControllerScreen extends Screen {
             int y = 132;
             for (String address : AternosServerStore.all()) {
                 String summary = AternosServerPinger.get(address).summary();
-                context.drawTextWithShadow(textRenderer, address, width / 2 - 145, y, 0xFFFFFFFF);
+                context.drawTextWithShadow(textRenderer, address, width / 2 - 145, y + 22, 0xFFFFFFFF);
                 int color = AternosServerPinger.get(address).online() ? 0xFF70D69A : MUTED;
-                context.drawTextWithShadow(textRenderer, summary, width / 2 - 145, y + 12, color);
-                y += 25;
+                context.drawTextWithShadow(textRenderer, summary, width / 2 - 145, y + 34, color);
+                y += 46;
                 if (y > height - 65) break;
             }
         }
