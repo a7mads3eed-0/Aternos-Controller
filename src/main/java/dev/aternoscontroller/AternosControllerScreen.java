@@ -10,55 +10,80 @@ import java.util.List;
 
 public final class AternosControllerScreen extends Screen {
     private static final int BLUE = 0xFF39A9FF;
+    private static final int MUTED = 0xFFB8C7D9;
     private TextFieldWidget addressField;
-    private String selectedAddress;
+    private String notice = "Add a server address, then use Ping to check it.";
+    private long noticeUntil;
+
     public AternosControllerScreen() { super(Text.literal("Aternos Controller")); }
 
     @Override protected void init() {
         int center = width / 2;
         addressField = new TextFieldWidget(textRenderer, center - 145, 62, 290, 22, Text.literal("Server address"));
         addressField.setMaxLength(255);
-        addressField.setPlaceholder(Text.literal("example.aternos.me"));
+        addressField.setPlaceholder(Text.literal("example.aternos.me or host:port"));
         addDrawableChild(addressField);
         addDrawableChild(ButtonWidget.builder(Text.literal("Add server"), button -> {
-            if (AternosServerStore.add(addressField.getText())) {
-                selectedAddress = addressField.getText().trim();
+            String address = addressField.getText().trim();
+            if (AternosServerStore.add(address)) {
                 addressField.setText("");
-                clearAndInit();
+                notice = "Server address saved.";
+            } else {
+                notice = "Invalid or duplicate address.";
             }
+            noticeUntil = System.currentTimeMillis() + 2500;
         }).dimensions(center - 145, 91, 140, 22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Open Aternos"),
                 button -> Util.getOperatingSystem().open("https://aternos.org/servers/"))
                 .dimensions(center + 5, 91, 140, 22).build());
+
         List<String> servers = AternosServerStore.all();
-        int y = 126;
+        int y = 128;
         for (String address : servers) {
             final String current = address;
-            addDrawableChild(ButtonWidget.builder(Text.literal((address.equals(selectedAddress) ? "✓ " : "") + address),
-                    button -> { selectedAddress = current; clearAndInit(); })
-                    .dimensions(center - 145, y, 190, 20).build());
-            addDrawableChild(ButtonWidget.builder(Text.literal("Copy"), button -> {
-                client.keyboard.setClipboard(current); selectedAddress = current;
-            }).dimensions(center + 50, y, 65, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.literal("Ping"),
+                    button -> { AternosServerPinger.refresh(current); notice = "Checking " + current; noticeUntil = System.currentTimeMillis() + 2500; })
+                    .dimensions(center - 145, y, 48, 20).build());
+            addDrawableChild(ButtonWidget.builder(Text.literal("Copy"),
+                    button -> { client.keyboard.setClipboard(current); notice = "Copied " + current; noticeUntil = System.currentTimeMillis() + 2500; })
+                    .dimensions(center - 93, y, 48, 20).build());
             addDrawableChild(ButtonWidget.builder(Text.literal("Remove"), button -> {
                 AternosServerStore.remove(current);
-                if (current.equals(selectedAddress)) selectedAddress = null;
                 clearAndInit();
-            }).dimensions(center + 120, y, 75, 20).build());
+            }).dimensions(center - 41, y, 65, 20).build());
             y += 25;
-            if (y > height - 55) break;
+            if (y > height - 60) break;
         }
+        addDrawableChild(ButtonWidget.builder(Text.literal("Check all"), button -> {
+            for (String address : AternosServerStore.all()) AternosServerPinger.refresh(address);
+            notice = "Checking saved servers...";
+            noticeUntil = System.currentTimeMillis() + 2500;
+        }).dimensions(center - 145, height - 54, 90, 20).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Done"), button -> close())
-                .dimensions(center - 50, height - 32, 100, 20).build());
+                .dimensions(center + 55, height - 54, 90, 20).build());
     }
 
     @Override public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         renderBackground(context, mouseX, mouseY, delta);
         context.fill(0, 0, width, height, 0xE6101724);
-        context.drawCenteredTextWithShadow(textRenderer, "A T E R N O S   C O N T R O L L E R", width / 2, 20, BLUE);
-        context.drawCenteredTextWithShadow(textRenderer, "Manage your saved server addresses", width / 2, 39, 0xFFB8C7D9);
-        if (AternosServerStore.all().isEmpty())
-            context.drawCenteredTextWithShadow(textRenderer, "Add your first server address above", width / 2, 132, 0xFFB8C7D9);
+        context.drawCenteredTextWithShadow(textRenderer, "A T E R N O S   C O N T R O L L E R", width / 2, 18, BLUE);
+        context.drawCenteredTextWithShadow(textRenderer, "Saved servers  •  " + AternosServerStore.all().size(),
+                width / 2, 38, MUTED);
+        if (AternosServerStore.all().isEmpty()) {
+            context.drawCenteredTextWithShadow(textRenderer, "Add your first server address above", width / 2, 137, MUTED);
+        } else {
+            int y = 132;
+            for (String address : AternosServerStore.all()) {
+                String summary = AternosServerPinger.get(address).summary();
+                context.drawTextWithShadow(textRenderer, address, width / 2 - 145, y, 0xFFFFFFFF);
+                int color = AternosServerPinger.get(address).online() ? 0xFF70D69A : MUTED;
+                context.drawTextWithShadow(textRenderer, summary, width / 2 - 145, y + 12, color);
+                y += 25;
+                if (y > height - 65) break;
+            }
+        }
+        if (System.currentTimeMillis() < noticeUntil)
+            context.drawCenteredTextWithShadow(textRenderer, notice, width / 2, height - 72, MUTED);
         super.render(context, mouseX, mouseY, delta);
     }
     @Override public void close() { if (client != null) client.setScreen(null); }
