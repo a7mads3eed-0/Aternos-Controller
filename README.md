@@ -1,22 +1,22 @@
 # Aternos Controller
 
-مود عميل (Client-side) لـ Minecraft Java 26.2 باستخدام Fabric، مناسب لـ M-J Launcher عند توفر إصدار Fabric وJava المطابقين.
+A client-side Fabric mod for Minecraft Java 26.2.
 
-## الإصدار 0.2.0
-- افتح الواجهة داخل اللعبة بالضغط على **O**.
-- أضف عدة عناوين سيرفرات يدوياً.
-- تُحفظ العناوين تلقائياً محلياً.
-- انسخ عنوان أي سيرفر أو احذفه.
-- افتح لوحة Aternos الرسمية من داخل الواجهة.
-- واجهة داكنة بلمسات زرقاء.
+## Version 0.3.0
+- Open the in-game panel with **O**.
+- Add, save, copy, and remove multiple server addresses.
+- Ping saved Java servers using the Minecraft status protocol.
+- Show online/offline status, player count, server version, and latency when supplied by the server.
+- Check all saved servers without freezing the game.
+- Open the official Aternos server dashboard.
 
-## التثبيت
-1. ثبّت Fabric Loader المطابق لإصدار Minecraft 26.2.
-2. ضع ملف `.jar` داخل مجلد `mods`.
-3. شغّل اللعبة واضغط **O** لفتح الواجهة.
+## Install
+1. Use Minecraft Java 26.2 with a compatible Fabric Loader and Fabric API.
+2. Put the built mod JAR in the instance's `mods` folder.
+3. Launch the game and press **O**.
 
-## حدود مهمة
-هذا إصدار لإدارة **قائمة العناوين** وفتح لوحة Aternos. لا يشغّل السيرفر أو يوقفه آلياً، ولا يعرض حالة التشغيل الحية بعد. استخدم لوحة Aternos الرسمية للتحكم بالتشغيل. لا تدخل كلمة مرورك أو ملفات تعريف الارتباط في المود؛ المود لا يطلبها.
+## Important limitations
+This is a client-side server-list and status helper. Aternos start/stop actions remain on the official Aternos website; the mod does not automate account access, store passwords, or use cookies. A server may appear unreachable because it is sleeping, blocked, or not accepting status pings.
 
-## البناء
-Java 25 وGradle 9.7.1 وFabric Loom. ينشئ GitHub Actions ملف JAR ويرفعه ضمن Artifacts.
+## Build
+Requires Java 25, Gradle 9.7.1, and Fabric Loom. GitHub Actions uploads the built JAR as an artifact.
