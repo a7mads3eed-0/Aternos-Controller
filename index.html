@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090611"><title>AMEER STUDIO</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#090611;color:#fff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#42206e 0,transparent 38%),radial-gradient(ellipse at 0 50%,#20113b 0,transparent 35%),#090611;min-height:100vh}header{padding:20px 16px;border-bottom:1px solid #39264f;background:#0b0714eF;position:sticky;top:0;z-index:2}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.brand{font-size:11px;letter-spacing:2px;color:#d6a8ff;font-weight:900}.logo{font-size:28px;font-weight:950;margin:7px 0 2px}.sub{color:#b4a8c9;font-size:12px}main{padding:22px 14px 90px;max-width:1000px;margin:auto}.hero,.panel{background:linear-gradient(145deg,#32175b,#1a1230 62%,#11101d);border:1px solid #7042a0;border-radius:20px;padding:20px;margin-bottom:16px}.hero h1{font-size:22px;margin:0 0 8px}.hero p,.muted{color:#c9bdd9;font-size:13px;line-height:1.8}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{background:#171329;border:1px solid #382653;border-radius:15px;padding:14px;text-align:right;color:white}.tile b{display:block;margin-bottom:5px}.tile small{color:#b4a8c9}.panel{background:#191229;border-color:#493064}.field{width:100%;background:#0b0812;border:1px solid #48315f;border-radius:10px;color:white;padding:12px;font:inherit;margin:7px 0 12px}label{font-size:13px;color:#e5d8f5}.btn{background:linear-gradient(110deg,#8746e8,#c04de5);border:0;color:white;padding:12px 16px;border-radius:11px;font-weight:800;cursor:pointer}.btn:disabled{opacity:.5}.secondary{background:#30233f;border:1px solid #59416f}.row{display:flex;gap:8px;flex-wrap:wrap}.output{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b0812;border:1px solid #48315f;padding:12px;border-radius:10px;min-height:50px;direction:ltr;text-align:left;font:12px/1.7 ui-monospace,monospace}.status{font-size:12px;color:#57e5e0;min-height:22px}.hidden{display:none}a{color:#d9b6ff}@media(min-width:680px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">AMEER'S CREATIVE WORKSPACE</div><div class="logo">AMEER STUDIO</div><div class="sub">مساحة لصناعة المشاريع والألعاب والمودات</div></div><span class="sub">نسخة تجريبية</span></div></header>
+<main>
+<section class="hero"><h1>اصنع فكرتك مع AMEER STUDIO</h1><p>اكتب وصف مشروعك، اختر نوعه وإعداداته، وسيقوم المولد بإعداد ملفات المشروع عندما تربط خدمة الذكاء الاصطناعي.</p><button class="btn" onclick="document.querySelector('#generator').scrollIntoView({behavior:'smooth'})">ابدأ إنشاء مشروعك ↓</button></section>
+<h3>مساحات العمل</h3><div class="grid">
+<div class="tile"><b>🌐 مواقع وتطبيقات</b><small>HTML وCSS وJavaScript</small></div>
+<div class="tile"><b>🎮 ألعاب 2D و3D</b><small>أفكار وألعاب قابلة للتطوير</small></div>
+<div class="tile"><b>⛏️ Minecraft Java</b><small>Fabric وForge وNeoForge</small></div>
+<div class="tile"><b>🧱 Minecraft Bedrock</b><small>Behavior وResource Packs</small></div>
+<div class="tile"><b>💡 تطوير الأفكار</b><small>حوّل الوصف إلى خطة ملفات</small></div>
+<div class="tile"><b>📦 ملفات المشروع</b><small>اعرض النتيجة وانسخها</small></div>
+</div>
+<section id="generator" class="panel"><h2>مولّد المشاريع</h2><p class="muted">حدد النوع والإصدار، ثم اشرح فكرتك بالتفصيل.</p>
+<label>نوع المشروع</label><select id="mode" class="field"><option value="web">موقع أو تطبيق ويب</option><option value="game">لعبة 2D / 3D</option><option value="minecraft_java">مود Minecraft Java</option><option value="minecraft_bedrock">إضافة Minecraft Bedrock</option></select>
+<div class="row"><div style="flex:1;min-width:140px"><label>الإصدار</label><input id="version" class="field" placeholder="مثال: 1.21.1 أو 26.2"></div><div style="flex:1;min-width:140px"><label>المحرّك / Loader</label><select id="loader" class="field"><option>Fabric</option><option>Forge</option><option>NeoForge</option><option>Vanilla</option><option>Three.js</option></select></div></div>
+<label>وصف الفكرة</label><textarea id="prompt" class="field" rows="5" placeholder="اكتب كل الميزات التي تريدها..."></textarea>
+<label>رابط Worker</label><input id="endpoint" class="field" placeholder="https://your-worker.workers.dev/api/generate">
+<div class="row"><button id="generate" class="btn" onclick="generate()">ولّد المشروع ✨</button><button class="btn secondary" onclick="saveSettings()">حفظ الرابط</button></div>
+<p id="status" class="status" role="status"></p><div id="result" class="hidden"><h3>ملفات المشروع</h3><pre id="output" class="output"></pre><button class="btn secondary" onclick="downloadResult()">تنزيل JSON</button></div>
+</section>
+<section class="panel"><h3>مهم قبل التجربة</h3><p class="muted">الموقع واجهة مستقلة. لتشغيل التوليد الفعلي، يجب نشر Cloudflare Worker وإضافة مفتاح OpenAI API كـ Secret باسم OPENAI_API_KEY. لا تضع المفتاح داخل الموقع أو ترسله لأي شخص. استخدام API وفوترته منفصلان عن اشتراك ChatGPT.</p></section>
+</main>
+<script>
+let lastResult=null;
+const endpoint=document.querySelector('#endpoint');
+function saveSettings(){localStorage.setItem('ameer-worker',endpoint.value.trim());document.querySelector('#status').textContent='تم حفظ رابط Worker على هذا الجهاز.'}
+endpoint.value=localStorage.getItem('ameer-worker')||'';
+async function generate(){const prompt=document.querySelector('#prompt').value.trim(),url=endpoint.value.trim(),btn=document.querySelector('#generate'),status=document.querySelector('#status');if(!prompt){status.textContent='اكتب وصف الفكرة أولاً.';return}if(!url){status.textContent='أضف رابط Cloudflare Worker أولاً.';return}btn.disabled=true;status.textContent='جارٍ إنشاء المشروع...';try{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:document.querySelector('#mode').value,version:document.querySelector('#version').value,loader:document.querySelector('#loader').value,prompt})});const data=await r.json();if(!r.ok)throw new Error(data.error||'فشل الطلب');lastResult=data.project||data;document.querySelector('#output').textContent=JSON.stringify(lastResult,null,2);document.querySelector('#result').classList.remove('hidden');status.textContent='اكتمل التوليد.'}catch(e){status.textContent='تعذر التوليد: '+e.message}finally{btn.disabled=false}}
+function downloadResult(){if(!lastResult)return;const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(lastResult,null,2)],{type:'application/json'}));a.href=u;a.download='ameer-studio-project.json';a.click();URL.revokeObjectURL(u)}
+</script></body></html>
